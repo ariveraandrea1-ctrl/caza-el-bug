@@ -21,7 +21,7 @@ Fuera de alcance por ahora: el ranking semanal (todavía no existe) y el funcion
 | --- | --- |
 | iPhone | Jugando todos los retos a mano |
 | Mac | Chrome, Safari, Firefox y Opera, jugando todos los retos a mano |
-| Navegador simulado | Chrome con pantalla de 375 × 812 y de 360 × 740 píxeles |
+| Navegador simulado | Chrome con pantallas de celular (375 × 812 y 360 × 740) y marcos horizontales (907 × 510 y 1280 × 720) |
 | Pruebas automáticas | Playwright con pytest, en la carpeta `tests/` |
 | Personas | Amigas probando sin explicación previa (en curso) |
 
@@ -63,6 +63,7 @@ El detalle completo de los casos (61 en total, con datos, pasos, resultado esper
 | B-12 | En MoneyView la fecha "30 feb" quedaba pegada al nombre del movimiento | Baja | Revisión de capturas | La fecha va en su propia línea |
 | B-13 | En el menú, los retos sin jugar se veían como deshabilitados | Baja | Revisión de capturas | Se quitó la transparencia y se usa un borde gris |
 | B-14 | En el menú nuevo el nombre de un reto completado salía en verde | Baja | Revisión de capturas | Dos estilos tenían el mismo nombre; se renombró uno |
+| B-15 | En los marcos horizontales 16:9 de los portales el teléfono no cabía y había que hacer scroll | Alta | Revisión de los requisitos de CrazyGames | En pantallas horizontales el título va a la izquierda y el teléfono se encoge para caber completo |
 
 ## Cambios por experiencia de uso
 
@@ -73,6 +74,7 @@ Además de los bugs, hubo cosas que funcionaban pero no se sentían bien:
 - **Menú muy largo.** Con 30 retos la lista no terminaba. Se rediseñó con el reto de hoy arriba, filtros por nivel y tarjetas en dos columnas.
 - **Descripción de cada app.** Sin saber cómo debe funcionar una app, no hay forma de saber qué está mal. Cada reto muestra ahora una descripción corta antes de empezar.
 - **Botón de tutorial.** Además de salir la primera vez, se puede volver a ver desde el inicio de cada reto.
+- **Revisión de contenido para CrazyGames (PEGI-12).** Nada pasaba de PEGI-12, pero el reto de pronósticos de fútbol se llamaba "La Polla", que en España es una grosería, y usaba equipos reales con puntos mal calculados. Se renombró a Pronostigol, con equipos inventados, y en Urban Rutas se quitaron las marcas Mazda y Visa.
 - **La O que parece un cero.** En Percha el precio dice $89.9O0. Al principio dudé si era injusto, pero se queda: es el tipo de error que se pasa por alto en la vida real.
 
 ## Pruebas automáticas

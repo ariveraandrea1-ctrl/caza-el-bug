@@ -98,6 +98,7 @@ function setup(r){
   $("sheet").classList.remove("open");$("reopen").style.display="none";
   Object.values(r.bugs).forEach(b=>delete b.guess);
   draw();
+  if(typeof ajustarPantalla==="function")ajustarPantalla();
 }
 function draw(){
   const n=Object.keys(cur.bugs).length;
@@ -115,6 +116,7 @@ function start(){
   timer=setInterval(loop,200);
 }
 function flash(cls,x,y,text){
+  const z=parseFloat(document.querySelector(".phone").style.zoom)||1;x/=z;y/=z;
   const el=document.createElement("div");el.className=cls;el.style.left=x+"px";el.style.top=y+"px";
   if(text)el.textContent=text;screen.appendChild(el);setTimeout(()=>el.remove(),900);
 }
@@ -263,3 +265,18 @@ setup(S.seenTuto?todayRet():RETOS[0]);
 const reactivarAudio=()=>{if(ac&&ac.state==="suspended"){try{ac.resume()}catch(e){}}};
 document.addEventListener("touchend",reactivarAudio,{passive:true});
 document.addEventListener("click",reactivarAudio);
+
+// Ajuste a pantallas horizontales: en marcos 16:9 el teléfono se encoge
+// para que quepa completo sin tener que hacer scroll dentro del juego.
+function ajustarPantalla(){
+  const telefono=document.querySelector(".phone");
+  const ancha=innerWidth>=640&&innerWidth>innerHeight*1.15;
+  document.body.classList.toggle("wide",ancha);
+  telefono.style.zoom=1;
+  if(ancha){
+    const disponible=innerHeight-14-32;
+    telefono.style.zoom=Math.min(1,disponible/telefono.offsetHeight);
+  }
+}
+addEventListener("resize",ajustarPantalla);
+ajustarPantalla();

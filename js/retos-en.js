@@ -57,7 +57,7 @@ const EN = {
   urbanrutas: {
     what: "A ride-hailing app",
     desc: "An app to request a ride. It shows the car on the map, how long the driver will take, the fare and the card you'll pay with. Prices in Colombian pesos.",
-    t: { "Tu conductor": "Your driver", "Carlos · Mazda gris · KDL 482": "Carlos · Gray Mazda · KDL 482", "Llega hace 5 minutos": "Arriving 5 minutes ago", "Distancia": "Distance", "Tarifa estimada": "Estimated fare", "Pagar con": "Pay with", "Visa •••• 4417 · vence 03/24": "Visa •••• 4417 · expires 03/24", "Pedir viaje": "Request ride" },
+    t: { "Tu conductor": "Your driver", "Carlos · Sedán gris · KDL 482": "Carlos · Gray sedan · KDL 482", "Llega hace 5 minutos": "Arriving 5 minutes ago", "Distancia": "Distance", "Tarifa estimada": "Estimated fare", "Pagar con": "Pay with", "Tarjeta •••• 4417 · vence 03/24": "Card •••• 4417 · expires 03/24", "Pedir viaje": "Request ride" },
     bugs: { carro: ["The car is on top of a building", "On the map, the car icon sits on a block instead of the street."], llega: ["The driver is 'arriving 5 minutes ago'", "The arrival time is in the past."], tarifa: ["An estimated fare of $0", "An 8 km ride can't cost $0."], tarjeta: ["Lets you pay with an expired card", "The card expired in March 2024 and it's accepted."] }
   },
   clima: {
@@ -136,7 +136,7 @@ const EN = {
     what: "A football prediction app",
     desc: "An app to play football predictions with friends. It shows the matchday games, the results and the league table with points.",
     t: { "Fecha 12": "Matchday 12", "Sábado · 6:00 p. m.": "Saturday · 6:00 p.m.", "Resultado: empate": "Result: draw", "Tabla": "Table", "Equipo": "Team", "G · E · Pts": "W · D · Pts" },
-    bugs: { mismo: ["A 'Medellín vs. Medellín' match", "A team playing against itself."], empate: ["A 3-2 marked as a draw", "With 3-2, someone won."], escudo: ["Stretched crest and cut-off name", "The crest is squashed and the name is cut off."], puntos: ["Santa Fe's points don't add up", "3 wins and 1 draw is 10 points, not 12."] }
+    bugs: { mismo: ["A 'Deportivo Montaña vs. Deportivo Montaña' match", "A team playing against itself."], empate: ["A 3-2 marked as a draw", "With 3-2, someone won."], escudo: ["Stretched crest and cut-off name", "The crest is squashed and the name is cut off."], puntos: ["Unión Llanera's points don't add up", "3 wins and 1 draw is 10 points, not 12."] }
   },
   boleta: {
     what: "An event tickets app",

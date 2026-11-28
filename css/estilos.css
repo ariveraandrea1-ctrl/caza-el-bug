@@ -128,3 +128,12 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 .copied{-webkit-user-select:text;user-select:text}
+
+/* Pantallas horizontales (computador, marcos 16:9 de los portales):
+   el título va a la izquierda y el teléfono se encoge para caber completo */
+body.wide main{max-width:none;grid-template-columns:minmax(220px,300px) auto;justify-content:center;align-items:start;padding:12px 20px;gap:12px 32px}
+body.wide header{grid-column:1;grid-row:1}
+body.wide .top{flex-direction:column;align-items:flex-start;gap:10px}
+body.wide .stage{grid-column:2;grid-row:1 / span 4}
+body.wide .phone{width:380px}
+body.wide .note,body.wide main>div:has(#reopen){grid-column:1;text-align:left}

@@ -147,8 +147,8 @@ propina:{t:"validacion",es:["La propina no deja escoger $0","Es voluntaria, pero
 desc:"App para pedir un carro. Muestra el carro en el mapa, cuánto se demora el conductor, la tarifa y la tarjeta con la que vas a pagar.",
 html:`<div class="app">${BR("#1971c2","U","Urban Rutas")}
 ${PIC(SV.city,"carro","#e9ecef")}
-${CARD(`<b>Tu conductor</b>${SM("Carlos · Mazda gris · KDL 482")}<div style="margin-top:4px">${B("llega","Llega hace 5 minutos","padding:2px 0;font-weight:700")}</div>`)}
-<div class="sum" style="margin-top:8px">${ROW("Distancia","8 km")}${ROW("Tarifa estimada","<b>$0</b>","tarifa")}${ROW("Pagar con","Visa •••• 4417 · vence 03/24","tarjeta")}</div>
+${CARD(`<b>Tu conductor</b>${SM("Carlos · Sedán gris · KDL 482")}<div style="margin-top:4px">${B("llega","Llega hace 5 minutos","padding:2px 0;font-weight:700")}</div>`)}
+<div class="sum" style="margin-top:8px">${ROW("Distancia","8 km")}${ROW("Tarifa estimada","<b>$0</b>","tarifa")}${ROW("Pagar con","Tarjeta •••• 4417 · vence 03/24","tarjeta")}</div>
 ${BTN("#1971c2","Pedir viaje")}</div>`,
 bugs:{carro:{t:"visual",es:["El carro aparece encima de un edificio","En el mapa, el ícono del carro está sobre una manzana y no en la calle."]},
 llega:{t:"texto",es:["El conductor 'llega hace 5 minutos'","El tiempo de llegada está en pasado."]},
@@ -313,20 +313,20 @@ almuerzo:{t:"texto",es:["Foto de un perro que dice 'mi almuerzo de hoy'","La des
 likes:{t:"logica",es:["Publicación con -3 me gusta","Los me gusta no pueden ser negativos."]},
 comentario:{t:"logica",es:["Un comentario es más viejo que la publicación","Comentario de 'hace 2 horas' en una foto de 'hace 1 hora'."]}}},
 
-{id:"polla",lvl:"medio",name:"La Polla",what:"Una app de pronósticos de fútbol",
-desc:"App para jugar la polla con amigos. Muestra los partidos de la fecha, los resultados y la tabla de posiciones con sus puntos.",
-html:`<div class="app">${BR("#2b8a3e","P","La Polla")}<h2>Fecha 12</h2>
-${CARD(`<div class="row" style="padding:0"><b>Medellín</b><span class="small">vs.</span><b>Medellín</b></div>${SM("Sábado · 6:00 p. m.")}`,"mismo")}
-${CARD(`<div class="row" style="padding:0"><b>Junior 3</b><b>2 Millonarios</b></div><div style="color:#868e96;font-weight:700;font-size:13px">Resultado: empate</div>`,"empate")}
+{id:"polla",lvl:"medio",name:"Pronostigol",what:"Una app de pronósticos de fútbol",
+desc:"App para jugar pronósticos de fútbol con amigos. Muestra los partidos de la fecha, los resultados y la tabla de posiciones con sus puntos.",
+html:`<div class="app">${BR("#2b8a3e","P","Pronostigol")}<h2>Fecha 12</h2>
+${CARD(`<div class="row" style="padding:0"><b>Deportivo Montaña</b><span class="small">vs.</span><b>Deportivo Montaña</b></div>${SM("Sábado · 6:00 p. m.")}`,"mismo")}
+${CARD(`<div class="row" style="padding:0"><b>Real Cafetal 3</b><b>2 Atlético Río</b></div><div style="color:#868e96;font-weight:700;font-size:13px">Resultado: empate</div>`,"empate")}
 <div class="lbl" style="margin-top:12px">Tabla</div>
 <div class="row small" style="color:#5d5d6b"><span>Equipo</span><span>G · E · Pts</span></div>
-<div class="row" data-bug="escudo"><span style="display:flex;align-items:center;gap:6px;width:112px;overflow:hidden;white-space:nowrap">${SV.shield}Atlético Nacional</span><span>5 · 1 · 16</span></div>
-${ROW("Santa Fe","3 · 1 · 12","puntos")}
-${ROW("Once Caldas","2 · 3 · 9")}</div>`,
-bugs:{mismo:{t:"texto",es:["Partido 'Medellín vs. Medellín'","Un equipo jugando contra sí mismo."]},
+<div class="row" data-bug="escudo"><span style="display:flex;align-items:center;gap:6px;width:112px;overflow:hidden;white-space:nowrap">${SV.shield}Independiente Cordillera</span><span>5 · 1 · 16</span></div>
+${ROW("Unión Llanera","3 · 1 · 12","puntos")}
+${ROW("Cóndores FC","2 · 3 · 9")}</div>`,
+bugs:{mismo:{t:"texto",es:["Partido 'Deportivo Montaña vs. Deportivo Montaña'","Un equipo jugando contra sí mismo."]},
 empate:{t:"logica",es:["Un 3-2 marcado como empate","Con 3-2 alguien ganó."]},
 escudo:{t:"visual",es:["Escudo estirado y nombre cortado","El escudo está deformado y el nombre se corta."]},
-puntos:{t:"logica",es:["Los puntos de Santa Fe no cuadran","3 victorias y 1 empate son 10 puntos, no 12."]}}},
+puntos:{t:"logica",es:["Los puntos de Unión Llanera no cuadran","3 victorias y 1 empate son 10 puntos, no 12."]}}},
 
 {id:"boleta",lvl:"medio",name:"BoletaYa",what:"Una app de boletas para eventos",
 desc:"App para comprar boletas de conciertos. Muestra la fecha del evento, el mapa del lugar, la silla que elegiste y lo que vas a pagar.",

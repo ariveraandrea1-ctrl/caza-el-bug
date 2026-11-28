@@ -20,7 +20,7 @@ Fuera de alcance por ahora: el ranking semanal (todavía no existe) y el funcion
 | Entorno | Detalle |
 | --- | --- |
 | iPhone | Jugando todos los retos a mano |
-| Mac | Chrome, jugando todos los retos a mano |
+| Mac | Chrome, Safari, Firefox y Opera, jugando todos los retos a mano |
 | Navegador simulado | Chrome con pantalla de 375 × 812 y de 360 × 740 píxeles |
 | Pruebas automáticas | Playwright con pytest, en la carpeta `tests/` |
 | Personas | Amigas probando sin explicación previa (en curso) |

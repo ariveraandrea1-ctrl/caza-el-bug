@@ -35,6 +35,8 @@ python3 -m http.server 8000
 
 y luego entrar a `http://localhost:8000`.
 
+Los retos se desbloquean uno por día. Para probarlos todos de una vez, agrega `?todos` al final de la dirección, por ejemplo `ariveraandrea1-ctrl.github.io/caza-el-bug/?todos`.
+
 ## Cómo está organizado
 
 ```

@@ -55,7 +55,9 @@ const START=Date.UTC(2026,10,28)/86400000,INITIAL=12;
 const SCHED=["banco","mercadito","vuelaya","percha","vanco","stock","money","clima","cinemax","lingo","rapidomi","parche","sabor","glow","fitpro","pendientes","galeria","farmavida","sonar","urbanrutas","patitas","turnos","alcancia","agenda","tinta","pixel","match","empleo","polla","boleta"].map(id=>RETOS.find(r=>r.id===id));
 const DAILY=SCHED;
 const CODE=RETOS.filter(r=>r.cat==="code");
-const unlockedN=()=>Math.min(SCHED.length,Math.max(1,INITIAL+dayNum()-START));
+// Modo de prueba: con ?todos en la dirección (o #todos) se desbloquean todos los retos.
+const MODO_PRUEBA=new URLSearchParams(location.search).has("todos")||location.hash==="#todos";
+const unlockedN=()=>MODO_PRUEBA?SCHED.length:Math.min(SCHED.length,Math.max(1,INITIAL+dayNum()-START));
 const isOpen=r=>r.cat==="code"||r.id==="tuto"||SCHED.indexOf(r)<unlockedN();
 const todayRet=()=>{const n=unlockedN();return n<SCHED.length?SCHED[n-1]:SCHED[(dayNum()-START)%SCHED.length]};
 

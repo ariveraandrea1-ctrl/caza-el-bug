@@ -40,6 +40,8 @@ index.html        la página del juego
 css/estilos.css   los estilos
 js/retos.js       el contenido: cada app falsa, sus bugs y sus explicaciones
 js/juego.js       la lógica: tiempo, aciertos, resultados, menú y ajustes
+docs/             el plan de pruebas
+tests/            las pruebas automáticas
 ```
 
 Separé el contenido de la lógica para que agregar retos nuevos no implique tocar el funcionamiento del juego.
@@ -56,6 +58,18 @@ Los retos están en `js/retos.js`, dentro de la lista `NUEVOS`. Cada uno tiene:
 Para que salga en el juego, el `id` también tiene que ir en la lista `SCHED` de `js/juego.js`, que define en qué orden se desbloquean.
 
 Cuando diseño un reto sigo una regla: cada uno lleva al menos un bug gracioso, al menos uno visual y máximo uno de hacer cuentas, para que el juego no se vuelva un examen de matemáticas.
+
+## Pruebas
+
+El juego pasó por un proceso de QA antes de mostrarlo: casos de prueba, bugs encontrados y cómo se resolvieron, y los cambios que hice después de verlo en manos de otras personas. Todo está en [docs/plan-de-pruebas.md](docs/plan-de-pruebas.md).
+
+También hay pruebas automáticas con Playwright y pytest que juegan los 31 retos y revisan las reglas principales:
+
+```
+pip install pytest playwright
+playwright install chromium
+pytest tests/
+```
 
 ## Lo que sigue
 

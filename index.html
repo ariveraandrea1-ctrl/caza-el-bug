@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caza el Bug</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<div class="tape"></div>
+<main>
+  <header>
+    <div class="top">
+      <div>
+        <h1><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="23" rx="12" ry="14" fill="#e5484d" stroke="#191714" stroke-width="2.5"/><path d="M20 9v28" stroke="#191714" stroke-width="2.5"/><circle cx="20" cy="9" r="6" fill="#191714"/><circle cx="14" cy="20" r="2.6" fill="#191714"/><circle cx="26" cy="26" r="2.6" fill="#191714"/><path d="M8 16l-5-3M8 26H2M32 16l5-3M32 26h6M16 5l-3-4M24 5l3-4" stroke="#191714" stroke-width="2.5" stroke-linecap="round"/></svg>Caza el Bug</h1>
+        <p class="sub" id="sub"></p>
+      </div>
+      <button class="hudbtn" id="menuBtn"></button>
+    </div>
+    <div class="hud">
+      <div class="chip" id="timeChip"><span id="timeLbl"></span> <span id="time">1:30</span></div>
+      <div class="chip"><span id="bugsLbl"></span> <span class="dots" id="dots"></span></div>
+      <button class="hudbtn" id="hint" disabled></button>
+    </div>
+  </header>
+
+  <section class="stage">
+    <div class="phone">
+      <div class="screen" id="screen"></div>
+      <div class="start" id="start">
+        <h3 id="startTitle"></h3>
+        <p class="appdesc" id="startDesc"></p>
+        <p id="startText" style="font-weight:700"></p>
+        <ul class="rules" id="rules"></ul>
+        <label class="qa-toggle" style="display:none"><input type="checkbox" id="qaMode"><span id="qaLbl"></span></label>
+        <div class="actions" style="justify-content:center;margin-top:4px"><button class="go" id="go"></button><button class="ghost" id="startTuto"></button></div>
+      </div>
+      <div class="qa-pick" id="qaPick"><p id="qaQ"></p><div class="opts" id="qaOpts"></div></div>
+    </div>
+  </section>
+  <div style="text-align:center"><button class="main" id="reopen" style="display:none"></button></div>
+  <p class="note" id="note"></p>
+</main>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="resTitle">
+  <div class="card">
+    <h3 id="resTitle"></h3>
+    <p id="resLine" style="margin:0"></p>
+    <div id="newAch"></div>
+    <div class="stats" id="stats"></div>
+    <ul class="list" id="bugList"></ul>
+    <p class="count" id="count"></p>
+    <div class="actions">
+      <button class="main" id="share"></button>
+      <button id="again"></button>
+      <button id="close"></button>
+      <button id="resMenu"></button>
+    </div>
+    <p class="copied" id="copied"></p>
+    <div class="actions" id="next"></div>
+  </div>
+</div>
+
+<div class="sheet" id="menu" style="z-index:6" role="dialog" aria-modal="true" aria-labelledby="menuTitle">
+  <div class="card">
+    <div class="set"><h3 id="menuTitle" style="margin:0"></h3><button id="menuClose"></button></div>
+    <div class="tabs"><button id="hRetos" data-tab="retos"></button><button id="hLogros" data-tab="logros"></button><button id="hAjustes" data-tab="ajustes"></button></div>
+    <section id="pRetos">
+      <div id="todayCard"></div>
+      <div class="chips" id="lvChips"></div>
+      <div class="grid" id="archive"></div>
+      <p class="lockline" id="lockLine"></p>
+    </section>
+    <section id="pLogros" style="display:none"><ul class="list" id="achList"></ul></section>
+    <section id="pAjustes" style="display:none">
+      <div class="set"><span id="lSound"></span><button id="sound"></button></div>
+      <div class="set" id="vibRow"><span id="lVib"></span><button id="vib"></button></div>
+      <div class="set"><span id="lLang"></span><div class="actions" style="margin:0"><button id="langEs">ES</button><button id="langEn">EN</button></div></div>
+      <div class="actions"><button id="tuto"></button></div>
+    </section>
+  </div>
+</div>
+
+<script src="js/retos.js"></script>
+<script src="js/juego.js"></script>
+</body>
+</html>

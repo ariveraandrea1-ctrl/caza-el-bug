@@ -111,7 +111,7 @@ function loop(){left=base-(Date.now()-startAt)/1000-penalties;draw();if(left<=0)
 function start(){
   qaOn=false;
   $("start").style.display="none";running=true;startAt=Date.now();
-  base=left;pausedAt=0;tone(1,.01);
+  base=left;pausedAt=0;tone(1,.01);Plataforma.inicio();
   timer=setInterval(loop,200);
 }
 function flash(cls,x,y,text){
@@ -158,7 +158,7 @@ $("hint").addEventListener("click",()=>{
 });
 
 function finish(){
-  if(!running)return;running=false;ended=true;clearInterval(timer);picking=null;$("qaPick").classList.remove("open");
+  if(!running)return;running=false;ended=true;clearInterval(timer);Plataforma.fin();picking=null;$("qaPick").classList.remove("open");
   left=Math.max(0,left);draw();
   const r=cur,ids=Object.keys(r.bugs),limit=limitOf(r),used=Math.min(limit,(Date.now()-startAt)/1000),all=allFound(),l=L();
   ids.forEach(id=>{if(!found.has(id))screen.querySelector(`[data-bug="${id}"]`).classList.add("missed")});
@@ -221,16 +221,16 @@ function renderMenu(){
 }
 function openMenu(){
   menuLv=null;texts();renderMenu();$("menu").classList.add("open");
-  if(running&&!pausedAt){pausedAt=Date.now();clearInterval(timer)}
+  if(running&&!pausedAt){pausedAt=Date.now();clearInterval(timer);Plataforma.fin()}
 }
 $("lvChips").addEventListener("click",e=>{const b=e.target.closest("[data-lv]");if(b){menuLv=b.dataset.lv;renderMenu()}});
 document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(b){menuTab=b.dataset.tab;renderMenu()}});
 function closeMenu(){
   $("menu").classList.remove("open");
-  if(running&&pausedAt){startAt+=Date.now()-pausedAt;pausedAt=0;timer=setInterval(loop,200)}
+  if(running&&pausedAt){startAt+=Date.now()-pausedAt;pausedAt=0;timer=setInterval(loop,200);Plataforma.inicio()}
 }
 function goTo(id){
-  if(running){clearInterval(timer);running=false}
+  if(running){clearInterval(timer);running=false;if(!pausedAt)Plataforma.fin()}
   pausedAt=0;$("menu").classList.remove("open");
   const r=id==="daily"?todayRet():RETOS.find(x=>x.id===id);if(!isOpen(r))return;setup(r);
 }
@@ -257,3 +257,9 @@ $("share").addEventListener("click",async()=>{
 if(!canVib)$("vibRow").style.display="none";
 texts();
 setup(S.seenTuto?todayRet():RETOS[0]);
+
+// En iPhone el audio se suspende cuando el juego pasa a segundo plano.
+// Se reactiva con el siguiente toque o clic del jugador.
+const reactivarAudio=()=>{if(ac&&ac.state==="suspended"){try{ac.resume()}catch(e){}}};
+document.addEventListener("touchend",reactivarAudio,{passive:true});
+document.addEventListener("click",reactivarAudio);

@@ -40,8 +40,10 @@ y luego entrar a `http://localhost:8000`.
 ```
 index.html        la página del juego
 css/estilos.css   los estilos
+js/plataforma.js  la conexión con CrazyGames (solo se activa allá)
 js/retos.js       el contenido: cada app falsa, sus bugs y sus explicaciones
 js/juego.js       la lógica: tiempo, aciertos, resultados, menú y ajustes
+fonts/            las fuentes Inter y Archivo Black, incluidas para no depender de servicios externos
 docs/             el plan de pruebas
 tests/            las pruebas automáticas
 ```

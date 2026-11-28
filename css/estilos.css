@@ -1,3 +1,10 @@
+/* Fuentes incluidas en el juego (Inter y Archivo Black, licencia SIL OFL) */
+@font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/inter-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/inter-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/inter-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-style:normal;font-weight:800;font-display:swap;src:url(../fonts/inter-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"Archivo Black";font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/archivo-black-latin-400-normal.woff2) format("woff2")}
 /* VOICE: juguetón pero preciso, como una herramienta de QA con humor
    IDEA: una cinta de "precaución" de laboratorio de pruebas; el celular es la muestra bajo inspección
    PICTURE: el teléfono con la app falsa es el juego, grande, al centro
@@ -10,7 +17,7 @@
   --red:#e5484d;--green:#1f9d55;--muted:light-dark(#5b5340,#c9bfa0)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;-webkit-touch-callout:none;margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
 .tape{height:14px;background:repeating-linear-gradient(-45deg,#191714 0 14px,#ffd43b 14px 28px);border-bottom:2px solid #191714}
 main{max-width:980px;margin:0 auto;padding:16px max(4vw,14px) 40px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
 header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px}
@@ -119,3 +126,5 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .copied{font-size:14px;color:var(--green);font-weight:700;min-height:20px;margin:6px 0 0;white-space:pre-line}
 .set{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.copied{-webkit-user-select:text;user-select:text}

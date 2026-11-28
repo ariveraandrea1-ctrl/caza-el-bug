@@ -1,5 +1,7 @@
 # Caza el Bug
 
+**Juégalo aquí: [ariveraandrea1-ctrl.github.io/caza-el-bug](https://ariveraandrea1-ctrl.github.io/caza-el-bug/)**
+
 Caza el Bug es un juego de navegador en el que tienes que encontrar los errores escondidos en pantallas de apps inventadas: un banco, un carrito de compras, una app de citas, una red social y muchas más. Cada día se abre un reto nuevo, tienes un tiempo límite y, al final, el juego te muestra los bugs que se te escaparon y por qué cada uno es un error.
 
 La idea salió de mi trabajo como QA. Encontrar bugs es algo que hago todos los días, y quería convertir esa forma de mirar las apps en un juego que cualquier persona pudiera disfrutar, sepa o no de tecnología.

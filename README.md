@@ -21,7 +21,7 @@ Hay 30 retos diarios ordenados en cinco niveles, de muy fácil a muy difícil, y
 - Pistas, sonido y logros
 - Racha de días seguidos, mejor tiempo y retos completados, guardados en el navegador
 - Menú por niveles con los retos ya desbloqueados
-- Interfaz en español y en inglés (los retos nuevos todavía están solo en español)
+- Juego completo en español y en inglés
 
 ## Cómo correrlo
 
@@ -42,6 +42,7 @@ index.html        la página del juego
 css/estilos.css   los estilos
 js/plataforma.js  la conexión con CrazyGames (solo se activa allá)
 js/retos.js       el contenido: cada app falsa, sus bugs y sus explicaciones
+js/retos-en.js    la traducción al inglés de los retos más nuevos
 js/juego.js       la lógica: tiempo, aciertos, resultados, menú y ajustes
 fonts/            las fuentes Inter y Archivo Black, incluidas para no depender de servicios externos
 docs/             el plan de pruebas
@@ -79,7 +80,6 @@ pytest tests/
 
 - Ajustes según lo que digan las primeras personas que lo prueben
 - Publicarlo en itch.io y en portales de juegos web como CrazyGames o Poki
-- Traducir los retos nuevos al inglés
 - Una versión para equipos de QA y bootcamps, con retos propios
 
 ## Autora

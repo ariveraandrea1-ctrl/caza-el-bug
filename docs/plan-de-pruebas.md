@@ -41,7 +41,7 @@ El detalle completo de los casos (61 en total, con datos, pasos, resultado esper
 | CP-08 | Primera visita | Empieza por el tutorial y después ofrece el reto del día | Pasa |
 | CP-09 | Retos futuros | Solo aparecen los desbloqueados y se avisa cuántos faltan | Pasa |
 | CP-10 | Jugar el reto del día dos días seguidos | La racha sube a 2 | Pendiente (se verifica mañana) |
-| CP-11 | Cambiar a inglés | Cambian la interfaz y los retos traducidos; los demás avisan que están solo en español | Pasa |
+| CP-11 | Cambiar a inglés | Cambian la interfaz y todos los retos | Pasa (automatizado) |
 | CP-12 | Copiar resultado | Copia el texto con los cuadritos | Pasa |
 | CP-13 | Jugar cada uno de los 31 retos | Todos los bugs se pueden tocar y el conteo es correcto | Pasa (automatizado) |
 
@@ -77,11 +77,12 @@ Además de los bugs, hubo cosas que funcionaban pero no se sentían bien:
 
 ## Pruebas automáticas
 
-En `tests/test_retos.py` hay 35 pruebas con Playwright y pytest que:
+En `tests/test_retos.py` hay 36 pruebas con Playwright y pytest que:
 
 - juegan los 31 retos y el tutorial tocando todos los bugs, y revisan que el conteo final sea correcto;
 - revisan que tocar fuera de un bug reste tiempo;
 - revisan que el menú pause el tiempo y que se pueda abrir desde los resultados;
+- juegan todos los retos en inglés para comprobar que estén traducidos;
 - fallan si aparece cualquier error de JavaScript en la página.
 
 Para correrlas:
@@ -96,5 +97,4 @@ pytest tests/
 
 - Probar en un celular Android, idealmente uno de gama baja, para revisar que cargue rápido y que las pantallas se vean bien.
 - Recoger los comentarios de las personas que lo están probando y ajustar los bugs que resulten muy fáciles o muy escondidos.
-- Traducir al inglés los retos nuevos.
 - Repetir estas pruebas dentro de itch.io y de los portales cuando el juego se publique allí.

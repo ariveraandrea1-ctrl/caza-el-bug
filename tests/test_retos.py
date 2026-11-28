@@ -102,3 +102,18 @@ def test_el_menu_se_abre_desde_los_resultados(pagina):
     pagina.wait_for_selector("#sheet.open")
     pagina.click("#resMenu")
     assert pagina.is_visible("#menuTitle")
+
+
+def test_todos_los_retos_estan_en_ingles(pagina):
+    pagina.evaluate("localStorage.setItem('cazaelbug', JSON.stringify({seenTuto: 1, lang: 'en'}))")
+    pagina.reload()
+    for reto_id in RETOS:
+        abrir_reto(pagina, reto_id)
+        descripcion = pagina.inner_text("#startDesc")
+        assert "only in Spanish" not in descripcion, f"{reto_id} no está traducido"
+        bugs = pagina.query_selector_all("#screen [data-bug]")
+        for bug in bugs:
+            bug.click(timeout=3000)
+        pagina.wait_for_selector("#sheet.open", timeout=3000)
+        assert pagina.inner_text("#resLine").startswith(f"{len(bugs)} of {len(bugs)} bugs")
+        pagina.click("#close")

@@ -19,7 +19,8 @@ Fuera de alcance por ahora: el ranking semanal (todavía no existe) y el funcion
 
 | Entorno | Detalle |
 | --- | --- |
-| Celular real | Mi celular, jugando todos los retos a mano |
+| iPhone | Jugando todos los retos a mano |
+| Mac | Chrome, jugando todos los retos a mano |
 | Navegador simulado | Chrome con pantalla de 375 × 812 y de 360 × 740 píxeles |
 | Pruebas automáticas | Playwright con pytest, en la carpeta `tests/` |
 | Personas | Amigas probando sin explicación previa (en curso) |
@@ -46,10 +47,10 @@ Fuera de alcance por ahora: el ranking semanal (todavía no existe) y el funcion
 
 | ID | Bug | Severidad | Cómo se encontró | Solución |
 | --- | --- | --- | --- | --- |
-| B-01 | En el celular las reglas quedaban debajo del teléfono y casi nadie las veía | Alta | Probando en mi celular | Se movieron al recuadro de inicio, antes de "Empezar" |
-| B-02 | Desde la hoja de resultados no había forma de abrir el menú | Alta | Probando en mi celular | Botón de menú en los resultados, y el menú se abre por encima |
+| B-01 | En el celular las reglas quedaban debajo del teléfono y casi nadie las veía | Alta | Probando en mi iPhone | Se movieron al recuadro de inicio, antes de "Empezar" |
+| B-02 | Desde la hoja de resultados no había forma de abrir el menú | Alta | Probando en mi iPhone | Botón de menú en los resultados, y el menú se abre por encima |
 | B-03 | Con el menú abierto el tiempo seguía corriendo | Media | Al corregir B-02 | El tiempo se pausa mientras el menú está abierto |
-| B-04 | La vibración estaba activada pero el celular no vibraba | Media | Probando en mi celular | El navegador bloquea la vibración dentro de marcos y Safari no la permite. El juego ahora revisa si puede vibrar y, si no, oculta esa opción |
+| B-04 | La vibración estaba activada pero el celular no vibraba | Media | Probando en mi iPhone | El navegador bloquea la vibración dentro de marcos y Safari no la permite. El juego ahora revisa si puede vibrar y, si no, oculta esa opción |
 | B-05 | Al cerrar los resultados no se podía volver a verlos | Media | Pruebas en navegador | Botón "Ver resultados" debajo del teléfono |
 | B-06 | En el reto del banco el botón no se veía cortado, así que el bug no existía en pantalla | Media | Revisión de capturas | Se ajustó el ancho del botón para que el texto sí se corte |
 | B-07 | El código de CodeLab salía con líneas en blanco y cortado por la derecha | Media | Revisión de capturas | Se corrigió el espaciado y el tamaño de la letra |
@@ -91,7 +92,7 @@ pytest tests/
 
 ## Pendientes
 
-- Probar en un iPhone físico y en un Android de gama baja.
+- Probar en un celular Android, idealmente uno de gama baja, para revisar que cargue rápido y que las pantallas se vean bien.
 - Recoger los comentarios de las personas que lo están probando y ajustar los bugs que resulten muy fáciles o muy escondidos.
 - Traducir al inglés los retos nuevos.
 - Repetir estas pruebas dentro de itch.io y de los portales cuando el juego se publique allí.

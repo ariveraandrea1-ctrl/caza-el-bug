@@ -27,6 +27,8 @@ Fuera de alcance por ahora: el ranking semanal (todavía no existe) y el funcion
 
 ## Casos de prueba principales
 
+El detalle completo de los casos (61 en total, con datos, pasos, resultado esperado y obtenido) está en [Casos_de_Prueba_Caza_el_Bug_Andrea_Rivera.xlsx](Casos_de_Prueba_Caza_el_Bug_Andrea_Rivera.xlsx), con el mismo formato que uso en mis otros proyectos. Aquí van los principales.
+
 | ID | Caso | Resultado esperado | Estado |
 | --- | --- | --- | --- |
 | CP-01 | Tocar un bug | Se marca en verde y suma en el contador | Pasa |
@@ -38,7 +40,7 @@ Fuera de alcance por ahora: el ranking semanal (todavía no existe) y el funcion
 | CP-07 | Abrir el menú desde los resultados | El menú se abre encima de los resultados | Pasa |
 | CP-08 | Primera visita | Empieza por el tutorial y después ofrece el reto del día | Pasa |
 | CP-09 | Retos futuros | Solo aparecen los desbloqueados y se avisa cuántos faltan | Pasa |
-| CP-10 | Jugar el reto del día dos días seguidos | La racha sube a 2 | Pasa |
+| CP-10 | Jugar el reto del día dos días seguidos | La racha sube a 2 | Pendiente (se verifica mañana) |
 | CP-11 | Cambiar a inglés | Cambian la interfaz y los retos traducidos; los demás avisan que están solo en español | Pasa |
 | CP-12 | Copiar resultado | Copia el texto con los cuadritos | Pasa |
 | CP-13 | Jugar cada uno de los 31 retos | Todos los bugs se pueden tocar y el conteo es correcto | Pasa (automatizado) |

@@ -63,7 +63,7 @@ Cuando diseño un reto sigo una regla: cada uno lleva al menos un bug gracioso, 
 
 ## Pruebas
 
-El juego pasó por un proceso de QA antes de mostrarlo: casos de prueba, bugs encontrados y cómo se resolvieron, y los cambios que hice después de verlo en manos de otras personas. Todo está en [docs/plan-de-pruebas.md](docs/plan-de-pruebas.md).
+El juego pasó por un proceso de QA antes de mostrarlo: casos de prueba, bugs encontrados y cómo se resolvieron, y los cambios que hice después de verlo en manos de otras personas. Todo está en [docs/plan-de-pruebas.md](docs/plan-de-pruebas.md), y los casos de prueba completos en [docs/Casos_de_Prueba_Caza_el_Bug_Andrea_Rivera.xlsx](docs/Casos_de_Prueba_Caza_el_Bug_Andrea_Rivera.xlsx).
 
 También hay pruebas automáticas con Playwright y pytest que juegan los 31 retos y revisan las reglas principales:
 

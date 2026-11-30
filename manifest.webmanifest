@@ -1,0 +1,12 @@
+{
+  "name": "Caza el Bug",
+  "short_name": "Caza el Bug",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#ffd43b",
+  "theme_color": "#ffd43b",
+  "icons": [
+    {"src": "img/icono-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "img/icono-512.png", "sizes": "512x512", "type": "image/png"}
+  ]
+}

@@ -21,6 +21,8 @@ Fuera de alcance por ahora: el ranking semanal (todavía no existe) y el funcion
 | --- | --- |
 | iPhone | Jugando todos los retos a mano |
 | Mac | Chrome, Safari, Firefox y Opera, jugando todos los retos a mano |
+| Android | Un celular de gama alta, jugando varios retos a mano |
+| Android de gama baja (simulado) | Chrome con la CPU 6 veces más lenta y red 3G lenta: carga en unos 6 segundos y cada toque responde en 0,2 s o menos |
 | Navegador simulado | Chrome con pantallas de celular (375 × 812 y 360 × 740) y marcos horizontales (907 × 510 y 1280 × 720) |
 | Pruebas automáticas | Playwright con pytest, en la carpeta `tests/` |
 | Personas | Amigas probando sin explicación previa (en curso) |
@@ -100,6 +102,5 @@ pytest tests/
 
 ## Pendientes
 
-- Probar en un celular Android, idealmente uno de gama baja, para revisar que cargue rápido y que las pantallas se vean bien.
 - Recoger los comentarios de las personas que lo están probando y ajustar los bugs que resulten muy fáciles o muy escondidos.
 - Repetir estas pruebas dentro de itch.io y de los portales cuando el juego se publique allí.

@@ -117,7 +117,7 @@ const EN = {
   empleo: {
     what: "A job search app",
     desc: "A job search app. Each opening shows the role, the requirements, the salary range and whether it's still taking applications. Salaries in Colombian pesos.",
-    t: { "Analista QA Junior": "Junior QA Analyst", "Tecnisoft · Medellín · Híbrido": "Tecnisoft · Medellín · Hybrid", "Requisitos": "Requirements", "8 años de experiencia en pruebas": "8 years of testing experience", "Manejo de Jira y Postman": "Jira and Postman skills", "Salario": "Salary", "Vacante cerrada": "Position closed", "Postularme": "Apply" },
+    t: { "Analista QA Junior": "QA Analyst (Junior)", "Tecnisoft · Medellín · Híbrido": "Tecnisoft · Medellín · Hybrid", "Requisitos": "Requirements", "8 años de experiencia en pruebas": "8 years of testing experience", "Manejo de Jira y Postman": "Jira and Postman skills", "Salario": "Salary", "Vacante cerrada": "Position closed", "Postularme": "Apply" },
     bugs: { logo: ["The company logo covers the job title", "The picture sits on top of the title."], junior: ["A junior role asking for 8 years of experience", "Junior and 8 years of experience don't go together."], salario: ["Salary 'from $3,000,000 to $2,000,000'", "The minimum is higher than the maximum."], cerrada: ["Lets you apply to a closed position", "It says 'closed' and the Apply button is still active."] }
   },
   patitas: {

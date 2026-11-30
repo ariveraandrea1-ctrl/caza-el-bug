@@ -42,7 +42,7 @@ El detalle completo de los casos (61 en total, con datos, pasos, resultado esper
 | CP-09 | Retos futuros | Solo aparecen los desbloqueados y se avisa cuántos faltan | Pasa |
 | CP-10 | Jugar el reto del día dos días seguidos | La racha sube a 2 | Pendiente (se verifica mañana) |
 | CP-11 | Cambiar a inglés | Cambian la interfaz y todos los retos | Pasa (automatizado) |
-| CP-12 | Copiar resultado | Copia el texto con los cuadritos | Pasa |
+| CP-12 | Copiar resultado | Copia los cuadritos, el tiempo y el enlace al juego; en el reto del día también el número y la racha | Pasa |
 | CP-13 | Jugar cada uno de los 31 retos | Todos los bugs se pueden tocar y el conteo es correcto | Pasa (automatizado) |
 
 ## Bugs encontrados y cómo se resolvieron
@@ -75,6 +75,9 @@ Además de los bugs, hubo cosas que funcionaban pero no se sentían bien:
 - **Descripción de cada app.** Sin saber cómo debe funcionar una app, no hay forma de saber qué está mal. Cada reto muestra ahora una descripción corta antes de empezar.
 - **Botón de tutorial.** Además de salir la primera vez, se puede volver a ver desde el inicio de cada reto.
 - **Revisión de contenido para CrazyGames (PEGI-12).** Nada pasaba de PEGI-12, pero el reto de pronósticos de fútbol se llamaba "La Polla", que en España es una grosería, y usaba equipos reales con puntos mal calculados. Se renombró a Pronostigol, con equipos inventados, y en Urban Rutas se quitaron las marcas Mazda y Visa.
+- **Sonidos.** Una de las personas que lo probó sugirió que acertar se sintiera más satisfactorio y fallar diera ganas de no repetirlo. Ahora acertar suena como un bug aplastado, cada acierto seguido suena un poco más agudo y fallar suena como un fallo de sistema que corta esa racha.
+- **Compartir el resultado.** El texto copiado no llevaba el enlace, así que quien lo veía no tenía cómo entrar a jugar. Ahora lleva el enlace y, en el reto del día, el número del reto y la racha, para que se pueda comparar como en Wordle.
+- **Ícono para la pantalla de inicio.** Al agregarlo al inicio del celular salía un cuadro negro con una letra. Ahora tiene su propio ícono y se abre en pantalla completa.
 - **La O que parece un cero.** En Percha el precio dice $89.9O0. Al principio dudé si era injusto, pero se queda: es el tipo de error que se pasa por alto en la vida real.
 
 ## Pruebas automáticas

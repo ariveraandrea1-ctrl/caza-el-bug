@@ -65,12 +65,17 @@ let pausedAt=0,cur=null,found=new Set(),left=LIMIT,timer=null,running=false,star
 
 /* sonido y vibración */
 let ac=null;
-function tone(f,d,when=0,type="sine"){if(!S.sound)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+when;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}}
+function tone(f,d,when=0,type="sine",o2={}){if(!S.sound)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+when,v=o2.vol||.12,a=o2.att||.005;o.type=type;o.frequency.setValueAtTime(f,t);if(o2.to)o.frequency.exponentialRampToValueAtTime(o2.to,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.02)}catch(e){}}
 const canVib=(()=>{try{return !!navigator.vibrate&&navigator.vibrate(0)}catch(e){return false}})();
 const buzz=p=>{if(S.vib&&navigator.vibrate)try{navigator.vibrate(p)}catch(e){}};
-const sGood=()=>{tone(660,.12);tone(880,.16,.1);buzz(25)};
-const sBad=()=>{tone(170,.25,0,"square");buzz([60,40,60])};
-const sEnd=w=>{(w?[523,659,784,1047]:[392,330,262]).forEach((f,i)=>tone(f,.2,i*.12))};
+/* racha de aciertos dentro del reto: cada acierto seguido suena un poco más agudo */
+let combo=0;
+const bell=(f,when=0,vol=.1)=>{tone(f,.5,when,"sine",{vol});tone(f*2,.25,when,"sine",{vol:vol*.35});tone(f*3.01,.12,when,"triangle",{vol:vol*.15})};
+function noise(d,when=0,vol=.12,fq=1200){if(!S.sound)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const n=Math.floor(ac.sampleRate*d),buf=ac.createBuffer(1,n,ac.sampleRate),x=buf.getChannelData(0);for(let i=0;i<n;i++)x[i]=Math.random()*2-1;const src=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain(),t=ac.currentTime+when;src.buffer=buf;f.type="bandpass";f.frequency.value=fq;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);src.connect(f).connect(g).connect(ac.destination);src.start(t)}catch(e){}}
+/* acierto: chasquido de bug aplastado y dos notas que suben con la racha; error: fallo de sistema */
+const sGood=()=>{const k=Math.pow(2,Math.min(combo,7)/12);combo++;noise(.05,0,.2,3000);tone(880*k,.25,.04,"triangle",{vol:.1});tone(1320*k,.3,.1,"triangle",{vol:.08});buzz(25)};
+const sBad=()=>{combo=0;for(let i=0;i<4;i++)tone(i%2?140:95,.06,i*.06,"sawtooth",{vol:.06});noise(.25,0,.05,800);buzz([60,40,60])};
+const sEnd=w=>{if(w){[523,659,784,1047].forEach((f,i)=>bell(f,i*.1,.09));[523,659,784].forEach(f=>tone(f,.9,.42,"sine",{vol:.05,att:.02}))}else{[392,370,349].forEach((f,i)=>tone(f,.3,i*.22,"triangle",{vol:.1}));tone(330,.7,.66,"triangle",{vol:.1,to:247})}};
 
 function texts(){
   const l=L();document.documentElement.lang=S.lang;
@@ -114,7 +119,7 @@ function loop(){left=base-(Date.now()-startAt)/1000-penalties;draw();if(left<=0)
 function start(){
   qaOn=false;
   $("start").style.display="none";running=true;startAt=Date.now();
-  base=left;pausedAt=0;tone(1,.01);Plataforma.inicio();
+  base=left;pausedAt=0;combo=0;tone(1,.01);Plataforma.inicio();
   timer=setInterval(loop,200);
 }
 function flash(cls,x,y,text){

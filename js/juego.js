@@ -80,7 +80,7 @@ const sEnd=w=>{if(w){[523,659,784,1047].forEach((f,i)=>bell(f,i*.1,.09));[523,65
 
 function texts(){
   const l=L();document.documentElement.lang=S.lang;
-  $("timeLbl").textContent=l.time;$("bugsLbl").textContent=l.bugs;$("hint").textContent=l.hint;$("menuBtn").textContent=l.menu;
+  $("timeLbl").textContent=l.time;$("bugsLbl").textContent=l.bugs;$("hint").textContent=l.hint;$("menuBtn").textContent=l.menu;$("langBtnEs").classList.toggle("on",S.lang==="es");$("langBtnEn").classList.toggle("on",S.lang==="en");$("langBtn").setAttribute("aria-label",S.lang==="es"?"Idioma: español. Toca para cambiar a inglés":"Language: English. Tap to switch to Spanish");
   $("go").textContent=l.go;$("qaLbl").textContent=l.qa;$("qaQ").textContent=l.qaQ;$("note").textContent=l.note;
   $("rules").innerHTML=l.rules.map(r=>`<li>${r}</li>`).join("");
   $("share").textContent=l.share;$("again").textContent=l.again;$("close").textContent=l.close;
@@ -94,6 +94,7 @@ function texts(){
 function label(r){return r.id==="tuto"?L().tuto:(r===todayRet()?L().daily:L().practice)}
 
 function setup(r){
+  $("langBtn").disabled=false;
   cur=r;found=new Set();left=limitOf(r);running=false;ended=false;penalties=0;misses=0;hintsUsed=0;qaRight=0;picking=null;clearInterval(timer);
   screen.innerHTML=tr(r.html);
   $("sub").textContent=r.id==="tuto"?L().tuto:label(r)+" · "+tr(r.name);
@@ -118,6 +119,7 @@ function draw(){
 let base=LIMIT;
 function loop(){left=base-(Date.now()-startAt)/1000-penalties;draw();if(left<=0)finish()}
 function start(){
+  $("langBtn").disabled=true;
   qaOn=false;
   $("start").style.display="none";running=true;startAt=Date.now();
   base=left;pausedAt=0;combo=0;tone(1,.01);Plataforma.inicio();
@@ -168,6 +170,7 @@ $("hint").addEventListener("click",()=>{
 });
 
 function finish(){
+  $("langBtn").disabled=false;
   if(!running)return;running=false;ended=true;clearInterval(timer);Plataforma.fin();picking=null;$("qaPick").classList.remove("open");
   left=Math.max(0,left);draw();
   const r=cur,ids=Object.keys(r.bugs),limit=limitOf(r),used=Math.min(limit,(Date.now()-startAt)/1000),all=allFound(),l=L();
@@ -260,6 +263,7 @@ $("vib").addEventListener("click",()=>{S.vib=!S.vib;save(S);texts()});
 const setLang=g=>{if(S.lang===g)return;S.lang=g;save(S);texts();if(!running)setup(cur);texts();renderMenu()};
 $("langEs").addEventListener("click",()=>setLang("es"));
 $("langEn").addEventListener("click",()=>setLang("en"));
+$("langBtn").addEventListener("click",()=>setLang(S.lang==="es"?"en":"es"));
 $("share").addEventListener("click",async()=>{
   const t=$("sheet").dataset.share;
   try{await navigator.clipboard.writeText(t);$("copied").textContent=L().copied}

@@ -80,6 +80,7 @@ Además de los bugs, hubo cosas que funcionaban pero no se sentían bien:
 - **Sonidos.** Una de las personas que lo probó sugirió que acertar se sintiera más satisfactorio y fallar diera ganas de no repetirlo. Ahora acertar suena como un bug aplastado, cada acierto seguido suena un poco más agudo y fallar suena como un fallo de sistema que corta esa racha.
 - **Compartir el resultado.** El texto copiado no llevaba el enlace, así que quien lo veía no tenía cómo entrar a jugar. Ahora lleva el enlace y, en el reto del día, el número del reto y la racha, para que se pueda comparar como en Wordle.
 - **Ícono para la pantalla de inicio.** Al agregarlo al inicio del celular salía un cuadro negro con una letra. Ahora tiene su propio ícono y se abre en pantalla completa.
+- **Idioma a la vista.** El idioma solo se podía cambiar desde el menú, y alguien que no entiende el idioma en que abre el juego difícilmente lo va a encontrar ahí. Ahora hay un botón ES | EN arriba, al lado del menú. Se bloquea durante un reto para no cambiar el idioma con la pantalla a medias.
 - **La O que parece un cero.** En Percha el precio dice $89.9O0. Al principio dudé si era injusto, pero se queda: es el tipo de error que se pasa por alto en la vida real.
 
 ## Pruebas automáticas

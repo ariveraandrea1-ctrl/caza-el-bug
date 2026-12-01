@@ -117,3 +117,22 @@ def test_todos_los_retos_estan_en_ingles(pagina):
         pagina.wait_for_selector("#sheet.open", timeout=3000)
         assert pagina.inner_text("#resLine").startswith(f"{len(bugs)} of {len(bugs)} bugs")
         pagina.click("#close")
+
+
+def test_el_boton_de_idioma_cambia_y_recuerda_el_idioma(pagina):
+    assert pagina.inner_text("#go") == "Empezar"
+    pagina.click("#langBtn")
+    assert pagina.inner_text("#go") == "Start"
+    pagina.reload()
+    assert pagina.inner_text("#go") == "Start"
+    pagina.click("#langBtn")
+    assert pagina.inner_text("#go") == "Empezar"
+
+
+def test_el_boton_de_idioma_se_bloquea_durante_un_reto(pagina):
+    abrir_reto(pagina, "banco")
+    assert pagina.is_disabled("#langBtn")
+    for bug in pagina.query_selector_all("#screen [data-bug]"):
+        bug.click()
+    pagina.wait_for_selector("#sheet.open")
+    assert pagina.is_enabled("#langBtn")

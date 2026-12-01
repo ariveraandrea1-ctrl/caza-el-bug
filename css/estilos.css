@@ -22,7 +22,9 @@ body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-se
 main{max-width:980px;margin:0 auto;padding:16px max(4vw,14px) 40px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
 header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%}
-h1{font:400 clamp(28px,6vw,44px)/1.05 "Archivo Black",Inter,sans-serif;margin:0;display:flex;align-items:center;gap:10px}
+h1{font:400 clamp(21px,6vw,44px)/1.05 "Archivo Black",Inter,sans-serif;margin:0;display:flex;align-items:center;gap:10px;white-space:nowrap}
+h1 svg{flex:none}
+@media (max-width:420px){h1{gap:6px}h1 svg{width:30px;height:30px}.acciones{gap:6px}.acciones .hudbtn{padding:6px 9px;font-size:14px}}
 .sub{margin:2px 0 0;color:var(--muted);font-size:14px}
 .hud{display:flex;gap:8px;flex-wrap:wrap;width:100%}
 .chip{background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:6px 12px;font-weight:700;display:flex;align-items:center;gap:8px;white-space:nowrap;font-variant-numeric:tabular-nums;min-height:40px}
@@ -110,6 +112,12 @@ button.main{background:#191714;color:#ffd43b;border-color:#191714}
 button[aria-pressed=true]{background:#191714;color:#ffd43b;border-color:#191714}
 button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .hudbtn{min-height:40px;padding:6px 12px;font-size:15px}
+.acciones{display:flex;gap:8px;align-items:center;flex:none}
+.langbtn{display:flex;align-items:center;gap:5px;padding:6px 10px}
+.langbtn span{opacity:.45}
+.langbtn span.on{opacity:1;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px}
+.langbtn .sep{opacity:.35}
+.langbtn:disabled{opacity:.4;cursor:default}
 .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:14px 0}
 .tabs button{padding:8px 6px;font-size:15px}
 .today{background:#191714;color:#ffd43b;border-radius:16px;padding:14px 16px;display:grid;gap:4px}
@@ -133,6 +141,7 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
    el título va a la izquierda y el teléfono se encoge para caber completo */
 body.wide main{max-width:none;grid-template-columns:minmax(220px,300px) auto;justify-content:center;align-items:start;padding:12px 20px;gap:12px 32px}
 body.wide header{grid-column:1;grid-row:1}
+body.wide h1{white-space:normal}
 body.wide .top{flex-direction:column;align-items:flex-start;gap:10px}
 body.wide .stage{grid-column:2;grid-row:1 / span 4}
 body.wide .phone{width:380px}

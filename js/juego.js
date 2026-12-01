@@ -272,6 +272,7 @@ $("share").addEventListener("click",async()=>{
 if(!canVib)$("vibRow").style.display="none";
 texts();
 setup(S.seenTuto?todayRet():RETOS[0]);
+Plataforma.cargado();
 // En CrazyGames, el progreso guardado en su módulo de datos manda sobre el del
 // navegador. Si allá no hay nada todavía, se sube lo que haya en este navegador.
 Plataforma.cargar(t=>{

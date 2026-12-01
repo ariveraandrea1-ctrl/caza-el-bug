@@ -59,8 +59,23 @@ const Plataforma = (() => {
     });
   };
 
+  // Le avisa a CrazyGames que el juego ya terminó de cargar. Sin esto, su
+  // portal mide el tiempo de carga hasta la primera partida.
+  const cargado = () => {
+    listo.then(() => {
+      if (!sdk || sdk.environment === "disabled") return;
+      try {
+        sdk.game.loadingStart();
+        sdk.game.loadingStop();
+      } catch (e) {
+        console.warn("Error del SDK de CrazyGames", e);
+      }
+    });
+  };
+
   return {
     nombre: enCrazyGames ? "crazygames" : "web",
+    cargado,
     inicio: () => llamar("gameplayStart"),
     fin: () => llamar("gameplayStop"),
     // true cuando el jugador silenció el audio desde la página de CrazyGames.

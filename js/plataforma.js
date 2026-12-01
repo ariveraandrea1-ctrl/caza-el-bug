@@ -63,6 +63,14 @@ const Plataforma = (() => {
     nombre: enCrazyGames ? "crazygames" : "web",
     inicio: () => llamar("gameplayStart"),
     fin: () => llamar("gameplayStop"),
+    // true cuando el jugador silenció el audio desde la página de CrazyGames.
+    silenciado: () => {
+      try {
+        return !!(sdk && sdk.game && sdk.game.settings && sdk.game.settings.muteAudio);
+      } catch (e) {
+        return false;
+      }
+    },
     // Guarda el progreso (texto JSON) en CrazyGames.
     guardar: (texto) => conDatos((datos) => datos.setItem("cazaelbug", texto)),
     // Entrega el progreso guardado en CrazyGames, o null si no hay.

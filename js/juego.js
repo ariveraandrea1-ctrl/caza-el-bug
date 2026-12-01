@@ -45,7 +45,7 @@ const screen=$("screen");
 const load=()=>{try{return JSON.parse(localStorage.getItem("cazaelbug"))||{}}catch(e){return {}}};
 const save=s=>{try{localStorage.setItem("cazaelbug",JSON.stringify(s))}catch(e){}};
 let S=load();
-S.lang=S.lang||((navigator.language||"es").startsWith("es")?"es":"en");
+S.lang=S.lang||((navigator.language||"en").startsWith("es")?"es":"en");
 if(S.sound===undefined)S.sound=true;if(S.vib===undefined)S.vib=true;
 const L=()=>TX[S.lang];
 const tr=o=>o==null?"":typeof o==="string"?o:(o[S.lang]||o.es);

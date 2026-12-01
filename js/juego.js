@@ -56,7 +56,9 @@ const SCHED=["banco","mercadito","vuelaya","percha","vanco","stock","money","cli
 const DAILY=SCHED;
 const CODE=RETOS.filter(r=>r.cat==="code");
 // Modo de prueba: con ?todos en la dirección (o #todos) se desbloquean todos los retos.
-const ENLACE="https://ariveraandrea1-ctrl.github.io/caza-el-bug/";
+// El enlace va en el resultado compartido, salvo en CrazyGames, que no permite
+// enlaces a otras páginas dentro del juego.
+const ENLACE=Plataforma.nombre==="crazygames"?"":"https://ariveraandrea1-ctrl.github.io/caza-el-bug/";
 const MODO_PRUEBA=new URLSearchParams(location.search).has("todos")||location.hash==="#todos";
 const unlockedN=()=>MODO_PRUEBA?SCHED.length:Math.min(SCHED.length,Math.max(1,INITIAL+dayNum()-START));
 const isOpen=r=>r.cat==="code"||r.id==="tuto"||SCHED.indexOf(r)<unlockedN();
@@ -205,7 +207,7 @@ function finish(){
   $("next").innerHTML=nx.join("");
   $("copied").textContent="";
   const daily=r===todayRet(),num=dayNum()-START+1;
-  $("sheet").dataset.share="Caza el Bug"+(daily?" #"+num:"")+" · "+tr(r.name)+(qaOn?" · QA "+qaRight+"/"+ids.length:"")+"\n"+ids.map(id=>found.has(id)?"🟩":"⬛").join("")+" "+found.size+"/"+ids.length+" · "+fmt(used)+(daily&&S.streak>1?" · 🔥 "+S.streak:"")+"\n"+ENLACE;
+  $("sheet").dataset.share="Caza el Bug"+(daily?" #"+num:"")+" · "+tr(r.name)+(qaOn?" · QA "+qaRight+"/"+ids.length:"")+"\n"+ids.map(id=>found.has(id)?"🟩":"⬛").join("")+" "+found.size+"/"+ids.length+" · "+fmt(used)+(daily&&S.streak>1?" · 🔥 "+S.streak:"")+(ENLACE?"\n"+ENLACE:"");
   tick();
   setTimeout(()=>$("sheet").classList.add("open"),all?700:250);
 }

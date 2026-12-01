@@ -4,6 +4,10 @@
 // en CrazyGames, se carga su SDK y se le avisa cuándo empieza y termina
 // cada partida (requisito de su lanzamiento básico).
 //
+// El progreso del jugador también se guarda con el módulo de datos del SDK,
+// así no se pierde si borra el navegador y lo sigue si entra con su cuenta
+// de CrazyGames desde otro dispositivo.
+//
 // Para probar la integración por fuera de CrazyGames, abre el juego con
 // ?crazygames al final de la dirección.
 
@@ -44,9 +48,24 @@ const Plataforma = (() => {
     });
   };
 
+  const conDatos = (accion) => {
+    listo.then(() => {
+      if (!sdk || sdk.environment === "disabled" || !sdk.data) return;
+      try {
+        accion(sdk.data);
+      } catch (e) {
+        console.warn("Error con los datos de CrazyGames", e);
+      }
+    });
+  };
+
   return {
     nombre: enCrazyGames ? "crazygames" : "web",
     inicio: () => llamar("gameplayStart"),
     fin: () => llamar("gameplayStop"),
+    // Guarda el progreso (texto JSON) en CrazyGames.
+    guardar: (texto) => conDatos((datos) => datos.setItem("cazaelbug", texto)),
+    // Entrega el progreso guardado en CrazyGames, o null si no hay.
+    cargar: (cb) => conDatos((datos) => cb(datos.getItem("cazaelbug"))),
   };
 })();

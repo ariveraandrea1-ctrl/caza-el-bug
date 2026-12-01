@@ -43,7 +43,7 @@ const LEVELS=["muyfacil","facil","medio","dificil","muydificil"];
 const $=id=>document.getElementById(id);
 const screen=$("screen");
 const load=()=>{try{return JSON.parse(localStorage.getItem("cazaelbug"))||{}}catch(e){return {}}};
-const save=s=>{try{localStorage.setItem("cazaelbug",JSON.stringify(s))}catch(e){}};
+const save=s=>{const t=JSON.stringify(s);try{localStorage.setItem("cazaelbug",t)}catch(e){}Plataforma.guardar(t)};
 let S=load();
 S.lang=S.lang||((navigator.language||"en").startsWith("es")?"es":"en");
 if(S.sound===undefined)S.sound=true;if(S.vib===undefined)S.vib=true;
@@ -268,6 +268,15 @@ $("share").addEventListener("click",async()=>{
 if(!canVib)$("vibRow").style.display="none";
 texts();
 setup(S.seenTuto?todayRet():RETOS[0]);
+// En CrazyGames, el progreso guardado en su módulo de datos manda sobre el del
+// navegador. Si allá no hay nada todavía, se sube lo que haya en este navegador.
+Plataforma.cargar(t=>{
+  if(!t){save(S);return}
+  if(running||t===JSON.stringify(S))return;
+  try{const n=JSON.parse(t);Object.keys(S).forEach(k=>delete S[k]);Object.assign(S,n);
+    try{localStorage.setItem("cazaelbug",t)}catch(e){}
+    texts();setup(S.seenTuto?todayRet():RETOS[0])}catch(e){}
+});
 
 // En iPhone el audio se suspende cuando el juego pasa a segundo plano.
 // Se reactiva con el siguiente toque o clic del jugador.

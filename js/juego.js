@@ -268,8 +268,13 @@ $("langEn").addEventListener("click",()=>setLang("en"));
 $("langBtn").addEventListener("click",()=>setLang(S.lang==="es"?"en":"es"));
 $("share").addEventListener("click",async()=>{
   const t=$("sheet").dataset.share;
+  // Dentro de un marco (itch.io) el navegador suele bloquear navigator.clipboard,
+  // así que si falla se copia con un textarea oculto, que sí está permitido.
+  const aMano=()=>{const a=document.createElement("textarea");a.value=t;a.setAttribute("readonly","");
+    a.style.cssText="position:fixed;top:0;left:0;opacity:0";document.body.appendChild(a);a.select();
+    let ok=false;try{ok=document.execCommand("copy")}catch(e){}a.remove();return ok};
   try{await navigator.clipboard.writeText(t);$("copied").textContent=L().copied}
-  catch(e){$("copied").textContent=t}
+  catch(e){$("copied").textContent=aMano()?L().copied:t}
 });
 if(!canVib)$("vibRow").style.display="none";
 texts();
